@@ -418,12 +418,12 @@ function spawnRagdoll() {
   const leftHand = makeSpherePart([x - 0.98, 4.7, 0], 0.145, 0.34, palette.joint);
 
   const rThigh = makeLimb([x + 0.2, 3.1, 0], [x + 0.28, 2.67, 0], 0.16, 1.25, palette.body);
-  const rShin = makeLimb([x + 0.28, 2.25, 0], [x + 0.3, 2.36, 0], 0.125, 0.85, palette.body);
+  const rShin = makeLimb([x + 0.28, 2.67, 0], [x + 0.3, 2.36, 0], 0.125, 0.85, palette.body);
   const rFoot = makeSpherePart([x + 0.3, 2.26, 0], 0.15, 0.42, palette.joint);
 
-  const lThigh = makeLimb([x - 0.2, 2.78, 0], [x - 0.28, 2.25, 0], 0.16, 1.25, palette.body);
-  const lShin = makeLimb([x - 0.28, 2.25, 0], [x - 0.3, 1.88, 0], 0.125, 0.85, palette.body);
-  const lFoot = makeSpherePart([x - 0.3, 1.78, 0], 0.15, 0.42, palette.joint);
+  const lThigh = makeLimb([x - 0.2, 3.1, 0], [x - 0.28, 2.67, 0], 0.16, 1.25, palette.body);
+  const lShin = makeLimb([x - 0.28, 2.67, 0], [x - 0.3, 2.36, 0], 0.125, 0.85, palette.body);
+  const lFoot = makeSpherePart([x - 0.3, 2.26, 0], 0.15, 0.42, palette.joint);
 
   join(torso, head, [x, 4.14, 0]);
   join(torso, pelvis, [x, 3.3, 0]);
@@ -436,9 +436,9 @@ function spawnRagdoll() {
   join(pelvis, rThigh, [x + 0.2, 3.1, 0]);
   join(rThigh, rShin, [x + 0.28, 2.67, 0]);
   join(rShin, rFoot, [x + 0.3, 2.36, 0]);
-  join(pelvis, lThigh, [x - 0.2, 2.78, 0]);
-  join(lThigh, lShin, [x - 0.28, 2.25, 0]);
-  join(lShin, lFoot, [x - 0.3, 1.88, 0]);
+  join(pelvis, lThigh, [x - 0.2, 3.1, 0]);
+  join(lThigh, lShin, [x - 0.28, 2.67, 0]);
+  join(lShin, lFoot, [x - 0.3, 2.36, 0]);
 
   ragdoll.torso = torso;
   ragdoll.pelvis = pelvis;
