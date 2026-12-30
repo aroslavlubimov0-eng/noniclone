@@ -12,7 +12,7 @@
     "desktop:dist": "npm run build && electron-builder --win nsis portable --x64",
     "android:add": "cap add android",
     "android:sync": "npm run build && cap sync android",
-    "android:build": "npm run android:sync && cd android && ./gradlew assembleDebug"
+    "android:build": "npm run build && node scripts/build-android.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.0",
@@ -29,12 +29,28 @@
   "build": {
     "appId": "com.nonigames.noniclone",
     "productName": "NoniClone",
-    "directories": { "output": "release" },
-    "files": ["dist/**/*", "electron/**/*", "package.json"],
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
     "win": {
       "target": [
-        { "target": "nsis", "arch": ["x64"] },
-        { "target": "portable", "arch": ["x64"] }
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
       ],
       "artifactName": "${productName}-${version}-${target}.${ext}"
     },

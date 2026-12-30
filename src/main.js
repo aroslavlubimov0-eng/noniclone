@@ -407,7 +407,7 @@ function spawnRagdoll() {
   const x = -1.7;
   const head = makeSpherePart([x, 4.48, 0], 0.27, 1.0, palette.joint);
   const torso = makeBoxPart([x, 3.63, 0], [0.29, 0.47, 0.18], 4.2, palette.body);
-  const pelvis = makeBoxPart([x, 2.92, 0], [0.31, 0.2, 0.2], 2.3, palette.body);
+  const pelvis = makeBoxPart([x, 3.3, 0], [0.31, 0.2, 0.2], 2.3, palette.body);
 
   const rUpperArm = makeLimb([x + 0.29, 4.0, 0], [x + 0.68, 4.34, 0], 0.12, 0.85, palette.body);
   const rForearm = makeLimb([x + 0.68, 4.34, 0], [x + 1.06, 4.73, 0], 0.105, 0.65, palette.body);
@@ -417,25 +417,25 @@ function spawnRagdoll() {
   const lForearm = makeLimb([x - 0.66, 4.34, 0], [x - 0.98, 4.7, 0], 0.105, 0.65, palette.body);
   const leftHand = makeSpherePart([x - 0.98, 4.7, 0], 0.145, 0.34, palette.joint);
 
-  const rThigh = makeLimb([x + 0.2, 2.78, 0], [x + 0.28, 2.25, 0], 0.16, 1.25, palette.body);
-  const rShin = makeLimb([x + 0.28, 2.25, 0], [x + 0.3, 1.88, 0], 0.125, 0.85, palette.body);
-  const rFoot = makeSpherePart([x + 0.3, 1.78, 0], 0.15, 0.42, palette.joint);
+  const rThigh = makeLimb([x + 0.2, 3.1, 0], [x + 0.28, 2.67, 0], 0.16, 1.25, palette.body);
+  const rShin = makeLimb([x + 0.28, 2.25, 0], [x + 0.3, 2.36, 0], 0.125, 0.85, palette.body);
+  const rFoot = makeSpherePart([x + 0.3, 2.26, 0], 0.15, 0.42, palette.joint);
 
   const lThigh = makeLimb([x - 0.2, 2.78, 0], [x - 0.28, 2.25, 0], 0.16, 1.25, palette.body);
   const lShin = makeLimb([x - 0.28, 2.25, 0], [x - 0.3, 1.88, 0], 0.125, 0.85, palette.body);
   const lFoot = makeSpherePart([x - 0.3, 1.78, 0], 0.15, 0.42, palette.joint);
 
   join(torso, head, [x, 4.14, 0]);
-  join(torso, pelvis, [x, 3.05, 0]);
+  join(torso, pelvis, [x, 3.3, 0]);
   join(torso, rUpperArm, [x + 0.29, 4.0, 0]);
   join(rUpperArm, rForearm, [x + 0.68, 4.34, 0]);
   join(rForearm, rightHand, [x + 1.06, 4.73, 0]);
   join(torso, lUpperArm, [x - 0.29, 4.0, 0]);
   join(lUpperArm, lForearm, [x - 0.66, 4.34, 0]);
   join(lForearm, leftHand, [x - 0.98, 4.7, 0]);
-  join(pelvis, rThigh, [x + 0.2, 2.78, 0]);
-  join(rThigh, rShin, [x + 0.28, 2.25, 0]);
-  join(rShin, rFoot, [x + 0.3, 1.88, 0]);
+  join(pelvis, rThigh, [x + 0.2, 3.1, 0]);
+  join(rThigh, rShin, [x + 0.28, 2.67, 0]);
+  join(rShin, rFoot, [x + 0.3, 2.36, 0]);
   join(pelvis, lThigh, [x - 0.2, 2.78, 0]);
   join(lThigh, lShin, [x - 0.28, 2.25, 0]);
   join(lShin, lFoot, [x - 0.3, 1.88, 0]);
@@ -641,6 +641,12 @@ window.addEventListener("keydown", (event) => {
   if (event.code === "Escape" || event.code === "KeyP") {
     if (isPaused) resumeGame();
     else pauseGame();
+  }
+  if (event.code === "Digit1" || event.code === "Digit2" || event.code === "Digit3") {
+    const nextLevel = Number(event.code.slice(-1)) - 1;
+    chooseLevel(nextLevel);
+    if (isRunning) startLevel(nextLevel);
+    return;
   }
   if (!isRunning || isPaused) return;
   if (event.code === "Space") {
