@@ -9,7 +9,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "desktop:dist": "npm run build && electron-builder --win nsis portable --x64",
+    "desktop:dist": "npm run build && electron-builder --win nsis portable --x64 --publish never",
     "android:add": "cap add android",
     "android:sync": "npm run build && cap sync android",
     "android:build": "npm run build && node scripts/build-android.mjs"
