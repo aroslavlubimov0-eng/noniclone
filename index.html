@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#54b8ed" />
+    <meta name="description" content="NoniClone — физическая ragdoll-игра с тремя паркур-картами." />
+    <title>NoniClone</title>
+  </head>
+  <body>
+    <div id="game-root">
+      <canvas id="game-canvas" aria-label="Игровая сцена NoniClone"></canvas>
+      <header class="hud">
+        <div class="hud-brand"><span class="brand-dot"></span> NONICLONE</div>
+        <div class="hud-center"><strong id="regrab-count">0</strong><span>REGRABS</span></div>
+        <div class="hud-right">
+          <span id="level-name">Тренировка</span>
+          <button id="pause-button" class="icon-button" aria-label="Пауза">Ⅱ</button>
+        </div>
+      </header>
+
+      <section id="menu-screen" class="screen">
+        <div class="menu-panel">
+          <div class="eyebrow">PHYSICS PARKOUR</div>
+          <h1>NONI<span>CLONE</span></h1>
+          <p class="menu-lead">Раскачивайся. Отпускай. Лови следующую перекладину.</p>
+          <div class="map-grid">
+            <button class="map-card selected" data-level="0">
+              <span class="map-number">01</span><strong>Тренировка</strong><small>Первые захваты</small>
+            </button>
+            <button class="map-card" data-level="1">
+              <span class="map-number">02</span><strong>Крыши</strong><small>Прыжки между зданиями</small>
+            </button>
+            <button class="map-card" data-level="2">
+              <span class="map-number">03</span><strong>Башни</strong><small>Высота и точность</small>
+            </button>
+          </div>
+          <button id="play-button" class="primary-button">ИГРАТЬ <span>→</span></button>
+          <div class="menu-foot">WASD / A D / SPACE · TOUCH CONTROL</div>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="screen hidden">
+        <div class="menu-panel compact">
+          <div class="eyebrow">ПЕРЕДЫШКА</div>
+          <h2>Пауза</h2>
+          <button id="resume-button" class="primary-button">ПРОДОЛЖИТЬ</button>
+          <button id="restart-button" class="secondary-button">НАЧАТЬ ЗАНОВО</button>
+          <button id="menu-button" class="text-button">В ГЛАВНОЕ МЕНЮ</button>
+        </div>
+      </section>
+
+      <section id="complete-screen" class="screen hidden">
+        <div class="menu-panel compact">
+          <div class="eyebrow">LEVEL COMPLETE</div>
+          <h2>Карта пройдена!</h2>
+          <p id="complete-copy">Отличный прыжок.</p>
+          <button id="next-button" class="primary-button">СЛЕДУЮЩАЯ КАРТА →</button>
+          <button id="complete-menu-button" class="text-button">ВЫБРАТЬ КАРТУ</button>
+        </div>
+      </section>
+
+      <div id="toast" class="toast" role="status"></div>
+
+      <div class="control-hint"><span>SPACE</span> отпустить · <span>A</span> arch · <span>D</span> tuck · <span>R</span> reset</div>
+      <div class="touch-controls" aria-label="Мобильное управление">
+        <button id="let-go" class="touch-button release-button">LET GO</button>
+        <div class="pose-buttons">
+          <button id="arch" class="touch-button">ARCH</button>
+          <button id="tuck" class="touch-button">TUCK</button>
+        </div>
+        <button id="reset-touch" class="reset-button">↻</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
